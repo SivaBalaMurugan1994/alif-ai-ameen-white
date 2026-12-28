@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice | Alif Al Ameen Technical Service</title>
+    <link rel="icon" href="images/alameen-logo.png" type="image/png">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Base styles inherited from main theme */
+        :root {
+            --primary-color: #0a172c;
+            /* changed from bright blue to dark navy/black */
+            --primary-hover: #1a1a1a;
+            --bg-dark: #ffffff;
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --border-color: #e5e5e5;
+            --font-main: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-main);
+            background-color: #f4f6f8;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .bill-container {
+            background: #fff;
+            max-width: 800px;
+            width: 100%;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Header */
+        .bill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0a172c;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-top: 5px;
+            font-weight: 600;
+            justify-content: flex-start;
+        }
+
+        .company-info {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .company-info strong {
+            color: var(--text-main);
+        }
+
+        /* Invoice Details */
+        .invoice-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .bill-to h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .bill-to p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .invoice-meta {
+            text-align: right;
+        }
+
+        .invoice-meta h1 {
+            font-size: 2.5rem;
+            color: #0a172c;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .meta-label {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .meta-value {
+            color: var(--text-main);
+            font-weight: 700;
+            min-width: 100px;
+        }
+
+        /* Table */
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+
+        .invoice-table th {
+            background-color: #0a172c;
+            color: #fff;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .invoice-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .invoice-table th.text-right,
+        .invoice-table td.text-right {
+            text-align: right;
+        }
+
+        .invoice-table th.text-center,
+        .invoice-table td.text-center {
+            text-align: center;
+        }
+
+        .item-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        /* Totals */
+        .invoice-totals {
+            width: 50%;
+            margin-left: auto;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .total-row.grand-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0a172c;
+            border-bottom: none;
+            border-top: none;
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+
+        /* Footer */
+        .bill-footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-notes h4 {
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .signature-box {
+            text-align: center;
+            width: 200px;
+        }
+
+        .signature-line {
+            border-top: 1px dashed var(--text-muted);
+            margin-top: 40px;
+            padding-top: 10px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+
+            .bill-container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .print-btn {
+                display: none !important;
+            }
+        }
+
+        /* Print button for web preview */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(10, 23, 44, 0.3);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(10, 23, 44, 0.4);
+            background: var(--primary-hover);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bill-container">
+        <!-- Header -->
+        <header class="bill-header">
+            <div class="brand-section">
+                <img src="images/alameen-logo.png" alt="Al Ameen Logo" class="brand-logo">
+                <div class="logo-text">
+                    <span class="logo-main">ALIF AL AMEEN</span>
+                    <span class="logo-sub">Technical Service</span>
+                </div>
+            </div>
+            <div class="company-info">
+                <strong>Alif Al Ameen Technical Service</strong><br>
+                ROYAL HOUSE M-17, HOR AL ANZ EAST<br>
+                Dubai, 0000<br>
+                Phone: +971 56 330 6854<br>
+                Email: info@alifalameen.com<br>
+                <strong>TRN: 105330697100003</strong>
+            </div>
+        </header>
+
+        <!-- Invoice Details -->
+        <div class="invoice-details">
+            <div class="bill-to">
+                <h3>Bill To:</h3>
+                <p>
+                    <strong>Client Name / Company</strong><br>
+                    Client Address Line 1<br>
+                    Client Address Line 2<br>
+                    Phone: +971 XX XXX XXXX
+                </p>
+            </div>
+            <div class="invoice-meta">
+                <h1>INVOICE</h1>
+                <div class="meta-row">
+                    <span class="meta-label">Invoice No:</span>
+                    <span class="meta-value">INV-2026-001</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Date:</span>
+                    <span class="meta-value">Feb 25, 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <table class="invoice-table">
+            <thead>
+                <tr>
+                    <th width="5%">#</th>
+                    <th width="45%">Description of Service</th>
+                    <th width="15%" class="text-center">Qty / Hrs</th>
+                    <th width="15%" class="text-right">Unit Price</th>
+                    <th width="20%" class="text-right">Total (AED)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <strong>AC Maintenance Service</strong>
+                        <div class="item-desc">Comprehensive cleaning and gas top-up for 2 split units.</div>
+                    </td>
+                    <td class="text-center">2</td>
+                    <td class="text-right">150.00</td>
+                    <td class="text-right">300.00</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>
+                        <strong>Plumbing Repair</strong>
+                        <div class="item-desc">Fixing leaking pipe in main bathroom. Includes materials.</div>
+                    </td>
+                    <td class="text-center">1</td>
+                    <td class="text-right">250.00</td>
+                    <td class="text-right">250.00</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>
+                        <strong>Electrical Inspection</strong>
+                        <div class="item-desc">Inspection of distribution board and replacement of faulty breaker.</div>
+                    </td>
+                    <td class="text-center">1</td>
+                    <td class="text-right">180.00</td>
+                    <td class="text-right">180.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="invoice-totals">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <strong>730.00 AED</strong>
+            </div>
+            <div class="total-row">
+                <span>VAT (5%):</span>
+                <strong>36.50 AED</strong>
+            </div>
+            <div class="total-row">
+                <span>Discount:</span>
+                <strong>0.50 AED</strong>
+            </div>
+            <div class="total-row grand-total">
+                <span>Grand Total:</span>
+                <span>766.00 AED</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bill-footer">
+            <div class="footer-notes">
+                <p style="margin-top: 15px;"><em>Thank you for your business!</em></p>
+            </div>
+            <div class="signature-box">
+                <div class="signature-line">Authorized Signatory</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Print Button (Hidden when printing) -->
+    <button class="print-btn" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> Print / Save as PDF
+    </button>
+
+</body>
+
+</html>
